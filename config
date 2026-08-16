@@ -1,0 +1,121 @@
+{
+    "layer": "top",
+    "position": "top",
+    "modules-left": ["custom/main",  "hyprland/workspaces"],
+    "modules-right": ["cpu", "temperature", "memory", "pulseaudio", "backlight", "bluetooth", "tray", "battery", "clock"],
+
+    //"height": 20,
+    //"padding": 10,
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "max-length": 30
+    },
+
+    "hyprland/workspaces" : {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+          "1": "",
+          "2": "",
+          "3": "",
+          "4": "",
+          "5": "",
+          "6": "",
+          "7": "",
+          "8": "",
+          "9": "",
+          "10": ""
+        }
+    },
+
+    "custom/main": {
+        "format": "  aegis" ,
+        "tooltip": false,
+        "on-click": "~/.config/rofi/powermenu/powermenu.sh"
+    },
+
+
+    "cpu": {
+        "format": " {usage: >3}%",
+        "on-click": "foot --title htop -e htop",
+        "interval": 5,
+    },
+
+    "temperature" : {
+        "thermal-zone": 0,
+        "critical-threshold": 100,
+        "format": " {temperatureC}°C"
+    },
+
+    "clock": {
+        "interval": 60,
+        "format": " {:%H:%M}",
+        "interval": 15,
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "on-click-right": "mode",
+            "format": {
+                "months": "<span color='#bb9af7'><b>{}</b></span>",  // Purple
+                "days": "<span color='#7aa2f7'><b>{}</b></span>",    // Blue
+                "weeks": "<span color='#9ece6a'><b>W{}</b></span>",  // Green
+                "weekdays": "<span color='#e0af68'><b>{}</b></span>",// Yellow
+                "today": "<span background='#2ac3de' color='#1a1b26'><b><u>{}</u></b></span>" // Cyan background with dark text
+            }
+        }
+    },
+
+    "memory": {
+        "interval": 10,
+        "format": "󰘚 {used:0.1f}G/{total:0.1f}G",
+        "on-click": "foot --title btop-summary -e btop",
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} {volume}%",
+        "format-muted": "  0%",
+        "format-icons": {
+            "alsa_output.pci-0000_00_1f.3.analog-stereo": "",
+            "alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "",
+            "muted": "🔇0%",
+            "low": "🔈",
+            "medium": "🔉",
+            "high": "🔊",
+            "default": [" ", " "],
+        },
+        "scroll-step": 1, 
+        "on-click": "pavucontrol",
+    },
+
+    "bluetooth": {
+        "format-icons": {
+            "enabled": "",
+            "disabled": "!"
+        },
+        "on-click": "blueman-manager",
+        "tooltip": true 
+    },
+
+    "tray": {
+        "icon-size": 18,
+        "spacing": 6
+    },
+
+    "backlight": {
+        "device": "apple-panel-bl",
+        "format": "☀ {percent}%",
+        "tooltip": false
+    }
+}
+
